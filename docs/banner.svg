@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="SEO Scraper API">
+<clipPath id="c"><rect width="1200" height="340" rx="20"/></clipPath>
+<g clip-path="url(#c)" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="340" fill="#F8F9FB"/><rect width="1200" height="6" fill="#FBBA00"/>
+<text x="64" y="120" font-size="58" font-weight="800" fill="#1F1D30">SEO Scraper API</text>
+<rect x="66" y="142" width="120" height="7" rx="3" fill="#FBBA00"/>
+<text x="64" y="196" font-size="22" fill="#64748B">JavaScript ile yüklenen sayfaların</text>
+<text x="64" y="226" font-size="22" fill="#64748B">işlenmiş HTML’ini döndürür</text>
+<g font-size="16" font-weight="700" fill="#1F1D30" text-anchor="middle">
+<rect x="64" y="260" width="120" height="42" rx="10" fill="#FFF3D1"/><text x="124" y="287">Node.js</text>
+<rect x="194" y="260" width="120" height="42" rx="10" fill="#FFF3D1"/><text x="254" y="287">Express</text>
+<rect x="324" y="260" width="120" height="42" rx="10" fill="#FFF3D1"/><text x="384" y="287">Puppeteer</text>
+</g>
+<rect x="640" y="54" width="508" height="320" rx="16" fill="#1F1D30"/>
+<g font-family="Menlo, Consolas, monospace" font-size="18">
+<text x="670" y="104" fill="#FBBA00">GET /scrape?url=https://…</text>
+<text x="670" y="148" fill="#10B981">200 OK</text>
+<g fill="#CBD5E1"><text x="670" y="192">&lt;html&gt;</text><text x="692" y="222">&lt;head&gt;…&lt;/head&gt;</text><text x="692" y="252">&lt;body&gt;</text><text x="714" y="282">&lt;!-- işlenmiş içerik --&gt;</text><text x="692" y="312">&lt;/body&gt;</text></g>
+</g>
+</g>
+</svg>
