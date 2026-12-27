@@ -47,8 +47,28 @@ curl "http://localhost:3000/scrape?url=https://books.toscrape.com" -o sayfa.html
 | Durum | Yanıt |
 |:---:|---|
 | `200` | Sayfanın işlenmiş HTML’i |
-| `400` | `url` parametresi eksik |
+| `400` | `url` eksik, geçersiz, `http/https` dışı veya engellenen (yerel/özel ağ) adres |
 | `500` | Sayfa açılamadı; hata mesajı JSON olarak döner |
+
+## 📸 Çalışırken
+
+**Gerçek bir siteden alınan çıktı.** Aşağıda `books.toscrape.com` için dönen HTML tarayıcıda açılmıştır. Servis yalnızca HTML döndürür; CSS ve görseller yüklenmediği için sayfa sade görünür, içerik (menü, kategoriler) eksiksiz gelir.
+
+<p align="center">
+  <img src="docs/ornek-cikti.png" alt="books.toscrape.com için dönen HTML, tarayıcıda açılmış" width="70%" />
+</p>
+
+**JavaScript ile sonradan yüklenen içerik.** Düz HTTP isteği `Yükleniyor…` metnini görür; `seo-api` ise JavaScript çalıştıktan sonraki hâli döndürür (yerel bir demo sayfasıyla denenmiştir).
+
+<p align="center">
+  <img src="docs/dinamik-icerik.png" alt="Düz istek ile seo-api çıktısı karşılaştırması" width="100%" />
+</p>
+
+**Adres kontrolü.** `file://`, `ftp://`, `localhost` ve özel ağ adresleri engellenir.
+
+<p align="center">
+  <img src="docs/guvenlik-kontrolu.png" alt="Engellenen adresler için HTTP 400 yanıtları" width="100%" />
+</p>
 
 ## 🚀 Kurulum
 
@@ -60,6 +80,18 @@ npm start          # http://localhost:3000
 ```
 
 Port, `PORT` ortam değişkeniyle değiştirilebilir.
+
+> **🍎 Mac (Apple Silicon) notu:** Puppeteer'ın indirdiği Chrome bazı M1/M2/M3 kurulumlarında açılmayabilir (Rosetta uyarıları, `Failed to launch the browser process`). Bilgisayarda kurulu Chrome'u kullanmak sorunu çözer:
+>
+> ```bash
+> PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm start
+> ```
+
+| Ortam değişkeni | Açıklama |
+|---|---|
+| `PORT` | Dinlenecek port (varsayılan `3000`) |
+| `PUPPETEER_EXECUTABLE_PATH` | Kullanılacak Chrome/Chromium yolu |
+| `ALLOW_PRIVATE=1` | Yerel/özel ağ adreslerinin taranmasına izin verir (yalnızca yerel geliştirme için) |
 
 <details>
 <summary><b>🐳 Docker ile çalıştırma</b></summary>
@@ -73,4 +105,10 @@ docker run -p 3000:3000 seo-api
 
 ## 🔒 Güvenlik Notu
 
-Servis yerel geliştirme içindir. Kimlik doğrulama, hız sınırı ve adres kontrolü içermez; bu hâliyle internete açılmamalıdır.
+Servis her istekte gelen adresi doğrular:
+
+- Yalnızca `http` ve `https` kabul edilir (`file://` gibi şemalar reddedilir).
+- Alan adı çözümlenir; `localhost`, özel ağ (`10.x`, `172.16–31.x`, `192.168.x`), link-local (`169.254.x`, bulut metadata adresi) ve benzeri adresler engellenir.
+- Yönlendirmeler ve sayfanın yaptığı alt istekler de aynı kontrolden geçer.
+
+Bu kontroller temel bir korumadır. Kimlik doğrulama ve hız sınırı yoktur; bu hâliyle internete açık bir sunucuya konulmamalıdır. Docker imajı da aynı kodu çalıştırır, ancak Docker ile çalıştırma bu sürümde yeniden denenmemiştir.
