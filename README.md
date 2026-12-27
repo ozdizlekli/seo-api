@@ -17,7 +17,34 @@
 
 ## 💡 Neden?
 
-Bazı sayfalarda içerik ve widget’lar JavaScript çalıştıktan sonra yüklenir. Düz bir HTTP isteği bunları göremez. Bu servis sayfayı headless Chrome ile açar ve işlenmiş hâlini döndürür.
+Bazı siteler içeriği sayfa açıldıktan sonra JavaScript ile yükler. Düz bir HTTP isteği bu içeriği göremez, yalnızca boş bir iskelet alır. Bu servis sayfayı headless Chrome ile açar, JavaScript'in çalışmasını bekler ve işlenmiş hâlini döndürür.
+
+> **🎓 Proje hakkında:** Bu repo, **AdresGezgini SEO Checkup (ag-seo-checkup)** çalışmasından önce, dinamik sayfaların nasıl okunacağını öğrenmek ve ön hazırlık yapmak için geliştirdiğim bir öğrenme projesidir. `ag-seo-checkup` içindeki yapıdan bağımsızdır.
+
+## 🔍 Ne İşe Yarıyor?
+
+`quotes.toscrape.com/js/` sayfasındaki alıntıları JavaScript sonradan ekler. Aynı sayfayı iki yolla isteyip alıntı sayısını karşılaştırdım:
+
+<p align="center">
+  <img src="docs/fark.png" alt="Düz istek 0 alıntı, seo-api 10 alıntı döndürüyor" width="80%" />
+</p>
+
+| Yöntem | Alıntı sayısı |
+|---|:---:|
+| Düz `curl` isteği | **0** |
+| `seo-api` (gerçek Chrome) | **10** |
+
+### Örnek: SEO özeti
+
+Servisin çıktısı bir SEO aracına girdi olarak kullanılabilir. `examples/ozet.js` işlenmiş HTML'den başlık, meta açıklama, H1, link ve görsel bilgilerini çıkarır:
+
+```bash
+node examples/ozet.js https://quotes.toscrape.com/js/
+```
+
+<p align="center">
+  <img src="docs/ozet.png" alt="examples/ozet.js çıktısı" width="80%" />
+</p>
 
 ## ⚙️ Nasıl Çalışır?
 
@@ -50,21 +77,9 @@ curl "http://localhost:3000/scrape?url=https://books.toscrape.com" -o sayfa.html
 | `400` | `url` eksik, geçersiz, `http/https` dışı veya engellenen (yerel/özel ağ) adres |
 | `500` | Sayfa açılamadı; hata mesajı JSON olarak döner |
 
-## 📸 Çalışırken
+## 🛡️ Adres Kontrolü
 
-**Gerçek bir siteden alınan çıktı.** Aşağıda `books.toscrape.com` için dönen HTML tarayıcıda açılmıştır. Servis yalnızca HTML döndürür; CSS ve görseller yüklenmediği için sayfa sade görünür, içerik (menü, kategoriler) eksiksiz gelir.
-
-<p align="center">
-  <img src="docs/ornek-cikti.png" alt="books.toscrape.com için dönen HTML, tarayıcıda açılmış" width="70%" />
-</p>
-
-**JavaScript ile sonradan yüklenen içerik.** Düz HTTP isteği `Yükleniyor…` metnini görür; `seo-api` ise JavaScript çalıştıktan sonraki hâli döndürür (yerel bir demo sayfasıyla denenmiştir).
-
-<p align="center">
-  <img src="docs/dinamik-icerik.png" alt="Düz istek ile seo-api çıktısı karşılaştırması" width="100%" />
-</p>
-
-**Adres kontrolü.** `file://`, `ftp://`, `localhost` ve özel ağ adresleri engellenir.
+`file://`, `ftp://`, `localhost` ve özel ağ adresleri engellenir:
 
 <p align="center">
   <img src="docs/guvenlik-kontrolu.png" alt="Engellenen adresler için HTTP 400 yanıtları" width="100%" />
