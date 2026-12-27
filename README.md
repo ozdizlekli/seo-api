@@ -15,11 +15,26 @@
 
 ---
 
-## 💡 Neden?
 
-Bazı siteler içeriği sayfa açıldıktan sonra JavaScript ile yükler. Düz bir HTTP isteği bu içeriği göremez, yalnızca boş bir iskelet alır. Bu servis sayfayı headless Chrome ile açar, JavaScript'in çalışmasını bekler ve işlenmiş hâlini döndürür.
+## 💡 Projenin Amacı
 
-> **🎓 Proje hakkında:** Bu repo, **AdresGezgini SEO Checkup (ag-seo-checkup)** çalışmasından önce, dinamik sayfaların nasıl okunacağını öğrenmek ve ön hazırlık yapmak için geliştirdiğim bir öğrenme projesidir. `ag-seo-checkup` içindeki yapıdan bağımsızdır.
+Birçok sitede içerik, sayfa açıldıktan sonra JavaScript ile yüklenir. Düz bir HTTP isteği bu içeriği göremez ve **SEO analizi** eksik sonuç verir. Bu servis sayfayı headless Chrome ile (Puppeteer) açar, içeriğin yüklenmesini bekler ve işlenmiş HTML’i döndürür.
+
+> **🎓 Proje hakkında:** Bu repo, **SEO Checkup (ag-seo-checkup)** çalışmasından önce, dinamik sayfaların nasıl okunacağını öğrenmek ve ön hazırlık yapmak için geliştirdiğim bir öğrenme projesidir. `ag-seo-checkup` içindeki yapıdan bağımsızdır.
+
+## 🎁 Kullanıcıya Ne Sağlar?
+
+| İhtiyaç | Servisin katkısı |
+|---|---|
+| 🔎 Sayfayı ziyaretçinin gördüğü hâle yakın incelemek | JavaScript çalıştıktan sonraki HTML |
+| 📝 Başlık, meta ve içerik denetimi | Analiz araçlarına aktarılabilecek HTML çıktısı |
+| 🧩 Sonradan yüklenen bölümleri kaçırmamak | Otomatik kaydırma ve ek bekleme |
+| 🔌 Başka projelerde kullanmak | Tek bir `GET` isteğiyle entegrasyon |
+
+**Kimler için?** SEO aracı geliştirenler ve JavaScript ağırlıklı sayfaları incelemek isteyen geliştiriciler.
+
+**Örnek kullanım:** Bir SEO aracı sayfa adresini servise gönderir, dönen HTML’den başlıkları, meta etiketlerini ve yapılandırılmış veriyi okur.
+
 
 ## 🔍 Ne İşe Yarıyor?
 
