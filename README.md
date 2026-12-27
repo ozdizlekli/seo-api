@@ -126,4 +126,4 @@ Servis her istekte gelen adresi doğrular:
 - Alan adı çözümlenir; `localhost`, özel ağ (`10.x`, `172.16–31.x`, `192.168.x`), link-local (`169.254.x`, bulut metadata adresi) ve benzeri adresler engellenir.
 - Yönlendirmeler ve sayfanın yaptığı alt istekler de aynı kontrolden geçer.
 
-Bu kontroller temel bir korumadır. Kimlik doğrulama ve hız sınırı yoktur; bu hâliyle internete açık bir sunucuya konulmamalıdır. Docker imajı da aynı kodu çalıştırır, ancak Docker ile çalıştırma bu sürümde yeniden denenmemiştir.
+Bu kontroller temel bir korumadır. Kimlik doğrulama ve hız sınırı yoktur; bu hâliyle internete açık bir sunucuya konulmamalıdır. 
